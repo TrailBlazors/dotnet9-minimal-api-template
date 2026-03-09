@@ -1,0 +1,30 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "name": ".NET 9 Minimal API + Scalar",
+  "description": "Production-ready .NET 9 Minimal API with Scalar documentation, PostgreSQL, JWT auth, FluentValidation, Serilog, and health checks. The ultimate starter for building modern APIs on Railway.",
+  "services": {
+    "api": {
+      "name": "API",
+      "source": {
+        "repo": "yourusername/dotnet9-minimal-api-template",
+        "dockerfile": "docker/Dockerfile"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Production",
+        "DATABASE_URL": "${{PostgreSQL.DATABASE_URL}}",
+        "JWT__SECRET": {
+          "generate": true,
+          "length": 64
+        },
+        "JWT__ISSUER": "DotNet9API",
+        "JWT__AUDIENCE": "DotNet9API",
+        "JWT__EXPIRATIONMINUTES": "60"
+      }
+    }
+  },
+  "databases": {
+    "PostgreSQL": {
+      "template": "postgres"
+    }
+  }
+}

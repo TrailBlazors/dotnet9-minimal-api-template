@@ -1,0 +1,33 @@
+## .NET Build artifacts
+**/bin/
+**/obj/
+**/out/
+**/.vs/
+**/.vscode/
+**/.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# NuGet
+*.nupkg
+**/[Pp]ackages/
+*.nuget.props
+*.nuget.targets
+
+# Environment
+.env
+*.env.local
+
+# Mac/Windows
+.DS_Store
+Thumbs.db
+
+# Claude
+.claude/settings.local.json

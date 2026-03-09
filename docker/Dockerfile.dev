@@ -1,0 +1,16 @@
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS dev
+WORKDIR /src
+
+# Copy csproj and restore
+COPY ["src/Api/dotnet10-api.csproj", "src/Api/"]
+RUN dotnet restore "src/Api/dotnet10-api.csproj"
+
+# Copy everything
+COPY . .
+WORKDIR "/src/src/Api"
+
+ENV ASPNETCORE_ENVIRONMENT=Development
+ENV ASPNETCORE_URLS=http://+:8080
+EXPOSE 8080
+
+ENTRYPOINT ["dotnet", "watch", "run", "--project", "dotnet10-api.csproj"]

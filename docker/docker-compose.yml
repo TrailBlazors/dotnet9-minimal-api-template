@@ -1,0 +1,43 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - DATABASE_URL=postgres://postgres:postgres@postgres:5432/dotnet10api
+      - JWT__SECRET=super-secret-key-for-development-only-min-32-chars
+      - JWT__ISSUER=DotNet10API
+      - JWT__AUDIENCE=DotNet10API
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - api-network
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=dotnet10api
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+    networks:
+      - api-network
+
+volumes:
+  postgres-data:
+
+networks:
+  api-network:
+    driver: bridge

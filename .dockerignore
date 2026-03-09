@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/out/
+**/.vs/
+**/.vscode/
+**/.idea/
+**/node_modules/
+**/.git/
+**/.gitignore
+**/.dockerignore
+**/README.md
+**/LICENSE
+**/*.md
+**/.env
+**/.env.*
+**/docker-compose*.yml
